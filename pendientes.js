@@ -26,7 +26,7 @@ function pintarPendientes() {
   $("pendientes-total").textContent =
     "Pendiente de pago: " + dinero.format(total) + " (" + n + (n === 1 ? " compra)" : " compras)");
   $("ir-pendientes").textContent =
-    n > 0 ? "Compras sin pagar (" + n + ") · " + dinero.format(total) : "Compras sin pagar";
+    n > 0 ? "Compras por cobrar (" + n + ")" : "Compras por cobrar";
 
   const lista = $("lista-pendientes");
   lista.replaceChildren();
@@ -34,7 +34,7 @@ function pintarPendientes() {
   if (n === 0) {
     const vacio = document.createElement("li");
     vacio.className = "vacio";
-    vacio.textContent = "No hay compras sin pagar ✓";
+    vacio.textContent = "No hay compras por cobrar ✓";
     lista.appendChild(vacio);
     return;
   }

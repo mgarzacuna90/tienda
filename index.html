@@ -11,7 +11,7 @@
 <link rel="stylesheet" href="styles.css?v=1">
 <link rel="stylesheet" href="historial.css?v=1">
 <link rel="stylesheet" href="vender.css?v=2">
-<link rel="stylesheet" href="extras.css?v=12">
+<link rel="stylesheet" href="extras.css?v=13">
 </head>
 <body class="rol-vendedor">
 <main>
@@ -37,7 +37,6 @@
       <button class="secundario solo-vendedor" type="button" id="ir-cuentas">Cuentas por cobrar</button>
       <div class="acciones-encabezado">
         <button class="secundario" type="button" id="ir-historial">Historial</button>
-        <button class="secundario js-salir" type="button" aria-label="Salir" title="Salir">Salir</button>
       </div>
     </div>
     <p id="msg-venta" class="mensaje" role="status"></p>
@@ -52,9 +51,6 @@
   <section id="vista-carrito" hidden>
     <div class="encabezado">
       <h1>Carrito</h1>
-      <div class="acciones-encabezado">
-        <button class="secundario js-salir" type="button" aria-label="Salir" title="Salir">Salir</button>
-      </div>
     </div>
     <p id="msg-carrito" class="mensaje" role="status"></p>
 
@@ -65,9 +61,9 @@
 
     <div class="panel">
       <h2>¿Cómo paga?</h2>
-      <div class="fila">
-        <button type="button" id="pago-contado" aria-pressed="true">Contado</button>
-        <button type="button" id="pago-credito" class="secundario" aria-pressed="false">A crédito</button>
+      <div class="fila fila-centrada">
+        <button type="button" id="pago-contado" aria-pressed="true">Efectivo</button>
+        <button type="button" id="pago-credito" class="secundario" aria-pressed="false">Crédito</button>
       </div>
       <div id="bloque-cliente" hidden style="margin-top: 0.9rem;">
         <label for="sel-cliente">Cliente</label>
@@ -83,7 +79,6 @@
   <section id="vista-clientes" class="admin" hidden>
     <div class="encabezado">
       <h1 id="titulo-clientes">Clientes</h1>
-      <button class="secundario js-salir" type="button" aria-label="Salir" title="Salir">Salir</button>
     </div>
     <div class="barra-acciones solo-dueno">
       <button class="secundario" type="button" id="ir-nuevo-cliente">Nuevo cliente</button>
@@ -93,6 +88,7 @@
 
     <div class="panel">
       <p class="total-cobrar solo-dueno" id="total-por-cobrar"></p>
+      <button class="secundario solo-dueno" type="button" id="ver-todos-clientes" style="margin-bottom: 0.75rem;">Ver todos</button>
       <ul id="lista-clientes" class="lista"></ul>
     </div>
   </section>
@@ -101,9 +97,6 @@
   <section id="vista-nuevo-cliente" class="admin" hidden>
     <div class="encabezado">
       <h1>Nuevo cliente</h1>
-      <div class="acciones-encabezado">
-        <button class="secundario js-salir" type="button" aria-label="Salir" title="Salir">Salir</button>
-      </div>
     </div>
 
     <form id="form-cliente" class="panel">
@@ -120,9 +113,6 @@
   <section id="vista-editar-cliente" class="admin" hidden>
     <div class="encabezado">
       <h1>Editar cliente</h1>
-      <div class="acciones-encabezado">
-        <button class="secundario js-salir" type="button" aria-label="Salir" title="Salir">Salir</button>
-      </div>
     </div>
     <p id="msg-editar-cliente" class="mensaje" role="status"></p>
 
@@ -145,9 +135,6 @@
   <section id="vista-cuenta" class="admin" hidden>
     <div class="encabezado">
       <h1>Cuenta</h1>
-      <div class="acciones-encabezado">
-        <button class="secundario js-salir" type="button" aria-label="Salir" title="Salir">Salir</button>
-      </div>
     </div>
     <p id="msg-cuenta" class="mensaje" role="status"></p>
 
@@ -166,9 +153,6 @@
   <section id="vista-pago" class="admin" hidden>
     <div class="encabezado">
       <h1>Datos de pago</h1>
-      <div class="acciones-encabezado">
-        <button class="secundario js-salir" type="button" aria-label="Salir" title="Salir">Salir</button>
-      </div>
     </div>
 
     <form id="form-pago" class="panel">
@@ -190,7 +174,6 @@
   <section id="vista-productos" class="admin" hidden>
     <div class="encabezado">
       <h1>Productos</h1>
-      <button class="secundario js-salir" type="button" aria-label="Salir" title="Salir">Salir</button>
     </div>
     <div class="barra-acciones tres">
       <button class="secundario" type="button" id="ir-nuevo-producto">Nuevo producto</button>
@@ -212,9 +195,6 @@
   <section id="vista-nuevo-producto" class="admin" hidden>
     <div class="encabezado">
       <h1>Nuevo producto</h1>
-      <div class="acciones-encabezado">
-        <button class="secundario js-salir" type="button" aria-label="Salir" title="Salir">Salir</button>
-      </div>
     </div>
 
     <form id="form-agregar" class="panel">
@@ -243,18 +223,15 @@
   <section id="vista-comprar" class="admin" hidden>
     <div class="encabezado">
       <h1>Por comprar</h1>
-      <div class="acciones-encabezado">
-        <button class="secundario js-salir" type="button" aria-label="Salir" title="Salir">Salir</button>
-      </div>
     </div>
     <p id="msg-comprar" class="mensaje" role="status"></p>
 
-    <button class="grande secundario" type="button" id="ir-pendientes" style="margin-bottom: 0.9rem;">Compras sin pagar</button>
+    <div class="barra-acciones">
+      <button class="secundario" type="button" id="enviar-lista">Enviar lista</button>
+      <button class="secundario" type="button" id="ir-pendientes">Compras por cobrar</button>
+    </div>
 
     <div class="panel">
-      <div class="barra-acciones">
-        <button class="secundario" type="button" id="enviar-lista">Lista de faltantes</button>
-      </div>
       <div id="elegir-destinatario" class="subform" hidden style="margin-bottom: 1rem;">
         <p class="detalle" style="margin-top: 0;">¿A quién le envías la lista?</p>
         <div id="botones-destinatario"></div>
@@ -265,10 +242,10 @@
 
     <div id="datos-compra" class="panel" hidden>
       <h2>Datos de la compra</h2>
-      <label for="compra-costo">¿Cuánto costó en total? (pesos)</label>
+      <label for="compra-costo">¿Cuánto costó en total?</label>
       <input id="compra-costo" type="number" inputmode="numeric" min="0" step="1">
-      <label>¿Ya se pagó?</label>
-      <div class="fila">
+      <label class="centro">¿Ya se pagó?</label>
+      <div class="fila fila-centrada">
         <button type="button" id="pagada-si" class="secundario" aria-pressed="false">Sí</button>
         <button type="button" id="pagada-no" class="secundario" aria-pressed="false">No</button>
       </div>
@@ -277,11 +254,10 @@
     <button class="grande" type="button" id="guardar-compras">Guardar compras</button>
   </section>
 
-  <!-- PANTALLA 4c: compras sin pagar -->
+  <!-- PANTALLA 4c: compras por cobrar -->
   <section id="vista-pendientes" class="admin" hidden>
     <div class="encabezado">
-      <h1>Compras sin pagar</h1>
-      <button class="secundario js-salir" type="button" aria-label="Salir" title="Salir">Salir</button>
+      <h1>Compras por cobrar</h1>
     </div>
     <p id="msg-pendientes" class="mensaje" role="status"></p>
 
@@ -295,9 +271,6 @@
   <section id="vista-historial" hidden>
     <div class="encabezado">
       <h1>Historial</h1>
-      <div class="acciones-encabezado">
-        <button class="secundario js-salir" type="button" aria-label="Salir" title="Salir">Salir</button>
-      </div>
     </div>
     <div class="barra-acciones solo-dueno">
       <button class="secundario" type="button" id="ir-configuracion">Configuración</button>
@@ -335,15 +308,14 @@
       </div>
       <div id="resumen-periodo"></div>
     </div>
+
+    <button class="grande peligro js-salir solo-vendedor" type="button" id="salir-historial">Cerrar sesión</button>
   </section>
 
   <!-- PANTALLA: configuración (solo dueño) -->
   <section id="vista-configuracion" class="admin" hidden>
     <div class="encabezado">
       <h1>Configuración</h1>
-      <div class="acciones-encabezado">
-        <button class="secundario js-salir" type="button" aria-label="Salir" title="Salir">Salir</button>
-      </div>
     </div>
     <p id="msg-config" class="mensaje" role="status"></p>
 
@@ -369,15 +341,14 @@
       <button class="grande peligro" type="button" id="reiniciar-conservar">Borrar historial y conservar deudas</button>
       <button class="grande peligro" type="button" id="reiniciar-todo" style="margin-top: 0.75rem;">Borrar todo, también las deudas</button>
     </div>
+
+    <button class="grande secundario js-salir" type="button" id="salir-config">Salir</button>
   </section>
 
   <!-- PANTALLA: productos por caducar (solo dueño) -->
   <section id="vista-caducar" class="admin" hidden>
     <div class="encabezado">
       <h1>Por caducar</h1>
-      <div class="acciones-encabezado">
-        <button class="secundario js-salir" type="button" aria-label="Salir" title="Salir">Salir</button>
-      </div>
     </div>
     <p id="msg-caducar" class="mensaje" role="status"></p>
 
@@ -391,9 +362,6 @@
   <section id="vista-porcliente" class="admin" hidden>
     <div class="encabezado">
       <h1>Por cliente</h1>
-      <div class="acciones-encabezado">
-        <button class="secundario js-salir" type="button" aria-label="Salir" title="Salir">Salir</button>
-      </div>
     </div>
     <p id="msg-porcliente" class="mensaje" role="status"></p>
 
@@ -410,9 +378,6 @@
   <section id="vista-gastos" class="admin" hidden>
     <div class="encabezado">
       <h1>Gastos</h1>
-      <div class="acciones-encabezado">
-        <button class="secundario js-salir" type="button" aria-label="Salir" title="Salir">Salir</button>
-      </div>
     </div>
     <p id="msg-gastos" class="mensaje" role="status"></p>
 
@@ -447,10 +412,10 @@
 <script src="app.js?v=11"></script>
 <script src="productos.js?v=7"></script>
 <script src="ventas.js?v=6"></script>
-<script src="clientes.js?v=10"></script>
+<script src="clientes.js?v=11"></script>
 <script src="cuenta.js?v=5"></script>
 <script src="comprar.js?v=9"></script>
-<script src="pendientes.js?v=1"></script>
+<script src="pendientes.js?v=2"></script>
 <script src="historial.js?v=8"></script>
 <script src="resumen.js?v=2"></script>
 <script src="configuracion.js?v=2"></script>

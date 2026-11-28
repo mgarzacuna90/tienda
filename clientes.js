@@ -37,23 +37,30 @@ async function cargarClientes() {
   llenarSelectEditar();
 }
 
+// El dueño puede ver también a los clientes sin deuda con el botón "Ver todos"
+let verTodosClientes = false;
+
 function pintarClientes() {
   const lista = $("lista-clientes");
   lista.replaceChildren();
+  $("ver-todos-clientes").textContent = verTodosClientes ? "Solo con deuda" : "Ver todos";
 
   const porCobrar = clientes.reduce((suma, c) => suma + (c.saldo > 0 ? c.saldo : 0), 0);
   $("total-por-cobrar").textContent = "Total por cobrar: " + dinero.format(porCobrar);
 
-  if (clientes.length === 0) {
+  // Quien no es dueño siempre ve solo a los que deben
+  const visibles = esDueno && verTodosClientes ? clientes : clientes.filter((c) => c.saldo > 0);
+
+  if (visibles.length === 0) {
     const vacio = document.createElement("li");
     vacio.className = "vacio";
-    vacio.textContent = "Aún no hay clientes.";
+    vacio.textContent = clientes.length === 0 ? "Aún no hay clientes." : "Nadie debe dinero ✓";
     lista.appendChild(vacio);
     return;
   }
 
   // Primero los que deben dinero; al final los que no deben (cada grupo en orden alfabético)
-  const ordenados = [...clientes].sort(
+  const ordenados = [...visibles].sort(
     (a, b) => (b.saldo > 0) - (a.saldo > 0) || a.nombre.localeCompare(b.nombre)
   );
 
@@ -109,6 +116,11 @@ function pintarClientes() {
     lista.appendChild(li);
   }
 }
+
+$("ver-todos-clientes").addEventListener("click", () => {
+  verTodosClientes = !verTodosClientes;
+  pintarClientes();
+});
 
 // ---------- Abonos ----------
 function crearFormularioAbono(c) {
