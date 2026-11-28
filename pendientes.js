@@ -74,12 +74,10 @@ function pintarPendientes() {
 }
 
 async function marcarPagada(c) {
-  if (!window.confirm("¿Marcar como pagada la compra de " + dinero.format(c.costo) + "?")) return;
+  if (!window.confirm("¿Marcar como pagada la compra de " + dinero.format(c.costo) + "? Se restará del dinero en cuenta.")) return;
 
-  const { error } = await db
-    .from("compras")
-    .update({ pagada: true, pagada_el: new Date().toISOString() })
-    .eq("id", c.id);
+  // Esta función de Supabase marca la compra como pagada y resta su costo del dinero en cuenta.
+  const { error } = await db.rpc("marcar_compra_pagada", { p_compra_id: c.id });
 
   if (error) {
     aviso("msg-pendientes", "No se pudo marcar como pagada. Intenta otra vez.", "error");
@@ -88,7 +86,12 @@ async function marcarPagada(c) {
   }
 
   await cargarPendientesPago();
-  aviso("msg-pendientes", "Compra marcada como pagada ✓", "ok");
+  const dineroAhora = await leerDinero();
+  aviso(
+    "msg-pendientes",
+    "Compra marcada como pagada ✓" + (dineroAhora === null ? "" : " Dinero en cuenta: " + dinero.format(dineroAhora.cuenta) + "."),
+    "ok"
+  );
   window.scrollTo(0, 0);
 }
 

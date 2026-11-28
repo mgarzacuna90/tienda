@@ -133,6 +133,33 @@ function crearFormularioAbono(c) {
   campo.input.step = "1";
   campo.input.required = true;
 
+  // ¿Fue en efectivo o a cuenta? Hay que elegir; con eso se suma al dinero que hay en efectivo o en cuenta
+  let medio = null;
+  const etiquetaMedio = document.createElement("label");
+  etiquetaMedio.className = "centro";
+  etiquetaMedio.textContent = "¿Fue en efectivo o a cuenta?";
+
+  const filaMedio = document.createElement("div");
+  filaMedio.className = "fila fila-centrada";
+  const btnEfectivo = document.createElement("button");
+  btnEfectivo.type = "button";
+  btnEfectivo.textContent = "Efectivo";
+  const btnCuenta = document.createElement("button");
+  btnCuenta.type = "button";
+  btnCuenta.textContent = "Cuenta";
+  filaMedio.append(btnEfectivo, btnCuenta);
+
+  function ponerMedio(valor) {
+    medio = valor;
+    btnEfectivo.classList.toggle("secundario", valor !== "efectivo");
+    btnCuenta.classList.toggle("secundario", valor !== "cuenta");
+    btnEfectivo.setAttribute("aria-pressed", String(valor === "efectivo"));
+    btnCuenta.setAttribute("aria-pressed", String(valor === "cuenta"));
+  }
+  ponerMedio(null);
+  btnEfectivo.addEventListener("click", () => ponerMedio("efectivo"));
+  btnCuenta.addEventListener("click", () => ponerMedio("cuenta"));
+
   const botones = document.createElement("div");
   botones.className = "fila";
 
@@ -150,7 +177,7 @@ function crearFormularioAbono(c) {
   });
 
   botones.append(guardar, cancelar);
-  form.append(campo.etiqueta, campo.input, botones);
+  form.append(campo.etiqueta, campo.input, etiquetaMedio, filaMedio, botones);
 
   form.addEventListener("submit", async (e) => {
     e.preventDefault();
@@ -167,8 +194,15 @@ function crearFormularioAbono(c) {
       return;
     }
 
+    if (medio === null) {
+      aviso("msg-clientes", "Elige si el abono fue en efectivo o a cuenta.", "error");
+      window.scrollTo(0, 0);
+      return;
+    }
+
     guardar.disabled = true;
-    const { error } = await db.from("abonos").insert({ cliente_id: c.id, monto });
+    // Esta función de Supabase guarda el abono y lo suma al dinero en efectivo o en cuenta, en un solo paso.
+    const { error } = await db.rpc("registrar_abono", { p_cliente_id: c.id, p_monto: monto, p_medio: medio });
     guardar.disabled = false;
 
     if (error) {
@@ -180,11 +214,17 @@ function crearFormularioAbono(c) {
     const nuevoSaldo = c.saldo - monto;
     abonandoId = null;
     await cargarClientes();
+    const dineroAhora = await leerDinero();
+    const total = dineroAhora === null
+      ? ""
+      : medio === "efectivo"
+        ? " En efectivo ahora hay " + dinero.format(dineroAhora.efectivo) + "."
+        : " En cuenta ahora hay " + dinero.format(dineroAhora.cuenta) + ".";
     aviso(
       "msg-clientes",
       "Abono guardado ✓ " + (nuevoSaldo > 0
         ? c.nombre + " ahora debe " + dinero.format(nuevoSaldo) + "."
-        : c.nombre + " ya no debe nada."),
+        : c.nombre + " ya no debe nada.") + total,
       "ok"
     );
     window.scrollTo(0, 0);

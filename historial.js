@@ -35,7 +35,7 @@ async function cargarHistorial() {
 
   const consultaAbonos = db
     .from("abonos")
-    .select("id, created_at, monto, clientes(nombre)")
+    .select("id, created_at, monto, medio, clientes(nombre)")
     .gte("created_at", inicio)
     .lt("created_at", fin)
     .order("created_at", { ascending: false });
@@ -232,10 +232,11 @@ async function eliminarVenta(v) {
 async function eliminarAbono(a) {
   const quien = a.clientes ? " de " + a.clientes.nombre : "";
   const pregunta = "¿Eliminar el abono de " + dinero.format(a.monto) + quien + " de las " + horaDe(a.created_at) +
-    "? Volverá a sumarse a lo que debe.";
+    "? Volverá a sumarse a lo que debe." +
+    (a.medio === "efectivo" ? " También se restará del dinero en efectivo." : a.medio === "cuenta" ? " También se restará del dinero en cuenta." : "");
   if (!window.confirm(pregunta)) return;
 
-  const { error } = await db.from("abonos").delete().eq("id", a.id);
+  const { error } = await db.rpc("eliminar_abono", { p_abono_id: a.id });
   if (error) {
     aviso("msg-historial", "No se pudo eliminar el abono. Intenta otra vez.", "error");
     window.scrollTo(0, 0);

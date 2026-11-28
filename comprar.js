@@ -205,7 +205,10 @@ $("guardar-compras").addEventListener("click", async () => {
   }
 
   if (pagada) {
-    aviso("msg-comprar", texto + " Costo: " + dinero.format(costo) + ", ya pagada.", "ok");
+    // Una compra pagada se resta del dinero en cuenta (lo hace registrar_compra); se muestra cómo quedó
+    const dineroAhora = await leerDinero();
+    const cuenta = dineroAhora === null ? "" : " Dinero en cuenta: " + dinero.format(dineroAhora.cuenta) + ".";
+    aviso("msg-comprar", texto + " Costo: " + dinero.format(costo) + ", ya pagada." + cuenta, "ok");
     window.scrollTo(0, 0);
   } else {
     // Si no se ha pagado, se muestra la lista de compras sin pagar
