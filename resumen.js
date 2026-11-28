@@ -155,3 +155,42 @@ $("filtro-resumen").addEventListener("click", (e) => {
   }
   cargarResumenes();
 });
+
+// ---------- Resumen general (el vendedor lo abre desde Historial; solo lectura) ----------
+let pedidoGeneral = 0; // número del último pedido: así se ignoran respuestas viejas
+
+// Dinero en cuenta, en efectivo e invertido, que la base entrega con la función resumen_general
+async function leerResumenGeneral() {
+  const { data, error } = await db.rpc("resumen_general");
+  if (error || !data || !data[0]) return null;
+  return {
+    cuenta: Number(data[0].en_cuenta) || 0,
+    efectivo: Number(data[0].en_efectivo) || 0,
+    invertido: Number(data[0].invertido) || 0,
+  };
+}
+
+async function abrirResumenGeneral() {
+  const numero = ++pedidoGeneral;
+  const caja = $("resumen-general");
+  caja.replaceChildren();
+  aviso("msg-resumen-general", "Cargando…");
+  irA("resumengeneral");
+
+  const [porCobrar, general] = await Promise.all([leerPorCobrar(), leerResumenGeneral()]);
+  if (numero !== pedidoGeneral) return; // llegó otra petición más nueva
+
+  if (general === null) {
+    aviso("msg-resumen-general", "No se pudo cargar el resumen. Revisa tu internet e intenta otra vez.", "error");
+    return;
+  }
+  aviso("msg-resumen-general", "");
+  caja.append(
+    filaResumen("Cuentas por cobrar", porCobrar === null ? "—" : dinero.format(porCobrar)),
+    filaResumen("Dinero invertido", dinero.format(redondear(general.invertido))),
+    filaResumen("Dinero en cuenta", dinero.format(redondear(general.cuenta))),
+    filaResumen("Dinero en efectivo", dinero.format(redondear(general.efectivo)))
+  );
+}
+
+$("ir-resumen-general").addEventListener("click", abrirResumenGeneral);

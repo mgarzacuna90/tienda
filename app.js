@@ -17,6 +17,7 @@ const vistas = {
   comprar: $("vista-comprar"),
   pendientes: $("vista-pendientes"),
   historial: $("vista-historial"),
+  resumengeneral: $("vista-resumen-general"),
   nuevocliente: $("vista-nuevo-cliente"),
   editarcliente: $("vista-editar-cliente"),
   nuevoproducto: $("vista-nuevo-producto"),
@@ -33,6 +34,7 @@ const PESTANA = {
   vender: "vender",
   carrito: "vender",
   historial: "vender",
+  resumengeneral: "vender",
   clientes: "clientes",
   nuevocliente: "clientes",
   editarcliente: "clientes",
@@ -60,7 +62,7 @@ let esDueno = false;        // ¿quien entró es el dueño? (si no, solo vende y
 let correoActual = "";      // correo de quien está usando la app
 
 // Pantallas que puede usar quien no es dueño
-const VISTAS_VENDEDOR = ["vender", "carrito", "clientes", "historial"];
+const VISTAS_VENDEDOR = ["vender", "carrito", "clientes", "historial", "resumengeneral"];
 
 // Pesos enteros, sin centavos
 const dinero = new Intl.NumberFormat("es-MX", {

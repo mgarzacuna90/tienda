@@ -276,6 +276,9 @@
       <button class="secundario" type="button" id="ir-configuracion">Configuración</button>
       <button class="secundario" type="button" id="ir-porcliente">Por cliente</button>
     </div>
+    <div class="barra-acciones solo-vendedor">
+      <button class="secundario" type="button" id="ir-resumen-general">Resumen general</button>
+    </div>
     <p id="msg-historial" class="mensaje" role="status"></p>
 
     <div class="panel">
@@ -310,6 +313,18 @@
     </div>
 
     <button class="grande peligro js-salir solo-vendedor" type="button" id="salir-historial">Cerrar sesión</button>
+  </section>
+
+  <!-- PANTALLA: resumen general (la ve el vendedor desde Historial; solo lectura) -->
+  <section id="vista-resumen-general" hidden>
+    <div class="encabezado">
+      <h1>Resumen general</h1>
+    </div>
+    <p id="msg-resumen-general" class="mensaje" role="status"></p>
+
+    <div class="panel">
+      <div id="resumen-general"></div>
+    </div>
   </section>
 
   <!-- PANTALLA: configuración (solo dueño) -->
@@ -409,7 +424,7 @@
 
 <!-- Los archivos van en este orden: no lo cambies -->
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
-<script src="app.js?v=11"></script>
+<script src="app.js?v=12"></script>
 <script src="productos.js?v=7"></script>
 <script src="ventas.js?v=6"></script>
 <script src="clientes.js?v=11"></script>
@@ -417,7 +432,7 @@
 <script src="comprar.js?v=9"></script>
 <script src="pendientes.js?v=2"></script>
 <script src="historial.js?v=8"></script>
-<script src="resumen.js?v=2"></script>
+<script src="resumen.js?v=3"></script>
 <script src="configuracion.js?v=2"></script>
 <script src="gastos.js?v=1"></script>
 <script src="porcliente.js?v=1"></script>
