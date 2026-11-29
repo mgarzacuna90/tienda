@@ -11,7 +11,7 @@
 <link rel="stylesheet" href="styles.css?v=1">
 <link rel="stylesheet" href="historial.css?v=1">
 <link rel="stylesheet" href="vender.css?v=2">
-<link rel="stylesheet" href="extras.css?v=13">
+<link rel="stylesheet" href="extras.css?v=14">
 </head>
 <body class="rol-vendedor">
 <main>
@@ -249,6 +249,13 @@
         <button type="button" id="pagada-si" class="secundario" aria-pressed="false">Sí</button>
         <button type="button" id="pagada-no" class="secundario" aria-pressed="false">No</button>
       </div>
+      <div id="bloque-medio-compra" hidden>
+        <label class="centro">¿De dónde salió el dinero?</label>
+        <div class="fila fila-centrada">
+          <button type="button" id="medio-cuenta" class="secundario" aria-pressed="false">Cuenta</button>
+          <button type="button" id="medio-efectivo" class="secundario" aria-pressed="false">Efectivo</button>
+        </div>
+      </div>
     </div>
 
     <button class="grande" type="button" id="guardar-compras">Guardar compras</button>
@@ -350,6 +357,18 @@
       <button class="grande" type="submit" id="btn-guardar-dinero">Guardar dinero</button>
     </form>
 
+    <form id="form-pasar" class="panel">
+      <h2>Ajuste entre cuenta y efectivo</h2>
+      <p class="detalle" style="margin-top: 0;">Pasa dinero de una caja a la otra. Lo que pasas se descuenta de donde sale.</p>
+      <div class="fila fila-centrada">
+        <button type="button" id="pasar-a-cuenta" class="secundario" aria-pressed="false">Pasar a cuenta</button>
+        <button type="button" id="pasar-a-efectivo" class="secundario" aria-pressed="false">Pasar a efectivo</button>
+      </div>
+      <label for="pasar-monto">Cantidad</label>
+      <input id="pasar-monto" type="text" inputmode="numeric" autocomplete="off">
+      <button class="grande" type="submit" id="btn-pasar">Hacer ajuste</button>
+    </form>
+
     <div class="panel">
       <h2>Reiniciar historial</h2>
       <p class="detalle" style="margin-top: 0;">Borra las ventas y abonos del historial. No se puede deshacer y pide doble confirmación.</p>
@@ -429,12 +448,12 @@
 <script src="ventas.js?v=6"></script>
 <script src="clientes.js?v=12"></script>
 <script src="cuenta.js?v=5"></script>
-<script src="comprar.js?v=10"></script>
-<script src="pendientes.js?v=3"></script>
-<script src="historial.js?v=9"></script>
+<script src="comprar.js?v=11"></script>
+<script src="pendientes.js?v=4"></script>
+<script src="historial.js?v=10"></script>
 <script src="resumen.js?v=3"></script>
-<script src="configuracion.js?v=2"></script>
-<script src="gastos.js?v=1"></script>
+<script src="configuracion.js?v=3"></script>
+<script src="gastos.js?v=2"></script>
 <script src="porcliente.js?v=1"></script>
 <script src="caducidad.js?v=2"></script>
 <script src="inicio.js?v=3"></script>

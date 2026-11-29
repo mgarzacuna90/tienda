@@ -125,9 +125,24 @@ $("ir-comprar").addEventListener("click", () => {
 
 // ---------- ¿Ya se pagó la compra? ----------
 let compraPagada = null; // null = sin elegir, true = sí, false = no
+let compraMedio = null; // si se pagó: "cuenta" o "efectivo" (null = sin elegir)
+
+function ponerMedioCompra(valor) {
+  compraMedio = valor;
+  $("medio-cuenta").classList.toggle("secundario", valor !== "cuenta");
+  $("medio-efectivo").classList.toggle("secundario", valor !== "efectivo");
+  $("medio-cuenta").setAttribute("aria-pressed", String(valor === "cuenta"));
+  $("medio-efectivo").setAttribute("aria-pressed", String(valor === "efectivo"));
+}
+
+$("medio-cuenta").addEventListener("click", () => ponerMedioCompra("cuenta"));
+$("medio-efectivo").addEventListener("click", () => ponerMedioCompra("efectivo"));
 
 function ponerPagada(valor) {
   compraPagada = valor;
+  // Solo si ya se pagó se pregunta de dónde salió el dinero
+  $("bloque-medio-compra").hidden = valor !== true;
+  if (valor !== true) ponerMedioCompra(null);
   $("pagada-si").classList.toggle("secundario", valor !== true);
   $("pagada-no").classList.toggle("secundario", valor !== false);
   $("pagada-si").setAttribute("aria-pressed", String(valor === true));
@@ -174,15 +189,22 @@ $("guardar-compras").addEventListener("click", async () => {
     return;
   }
 
+  if (compraPagada === true && compraMedio === null) {
+    aviso("msg-comprar", "Elige de dónde salió el dinero: Cuenta o Efectivo.", "error");
+    window.scrollTo(0, 0);
+    return;
+  }
+
   const costo = redondear(costoTexto);
   const pagada = compraPagada;
+  const medioPago = compraMedio;
 
   const boton = $("guardar-compras");
   boton.disabled = true;
   aviso("msg-comprar", "Guardando…");
 
   // Esta función de Supabase suma las cantidades al inventario y guarda la compra, en un solo paso.
-  const { error } = await db.rpc("registrar_compra", { items, p_costo: costo, p_pagada: pagada });
+  const { error } = await db.rpc("registrar_compra", { items, p_costo: costo, p_pagada: pagada, p_medio: pagada ? medioPago : null });
   boton.disabled = false;
 
   if (error) {
@@ -205,10 +227,14 @@ $("guardar-compras").addEventListener("click", async () => {
   }
 
   if (pagada) {
-    // Una compra pagada se resta del dinero en cuenta (lo hace registrar_compra); se muestra cómo quedó
+    // Una compra pagada se resta del dinero que se eligió (lo hace registrar_compra); se muestra cómo quedó
     const dineroAhora = await leerDinero();
-    const cuenta = dineroAhora === null ? "" : " Dinero en cuenta: " + dinero.format(dineroAhora.cuenta) + ".";
-    aviso("msg-comprar", texto + " Costo: " + dinero.format(costo) + ", ya pagada." + cuenta, "ok");
+    const caja = dineroAhora === null
+      ? ""
+      : medioPago === "cuenta"
+        ? " Dinero en cuenta: " + dinero.format(dineroAhora.cuenta) + "."
+        : " Dinero en efectivo: " + dinero.format(dineroAhora.efectivo) + ".";
+    aviso("msg-comprar", texto + " Costo: " + dinero.format(costo) + ", ya pagada." + caja, "ok");
     window.scrollTo(0, 0);
   } else {
     // Si no se ha pagado, se muestra la lista de compras sin pagar

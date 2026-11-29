@@ -249,3 +249,6 @@ body.rol-vendedor #pie { border-top: 0; background: transparent; }
 .fila-centrada { justify-content: center; }
 .fila-centrada > button { flex: 1; max-width: 14rem; }
 #datos-compra .fila-centrada > button { max-width: none; }
+
+/* ===== Entrega C: eliminar gastos ===== */
+.tabla-gastos .btn-eliminar-gasto { min-height: 2rem; margin-top: 0.35rem; padding: 0.2rem 0.5rem; font-size: 0.7rem; }

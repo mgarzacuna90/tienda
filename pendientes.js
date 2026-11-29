@@ -62,22 +62,29 @@ function pintarPendientes() {
     fila.append(izquierda, costo);
     li.appendChild(fila);
 
-    const pagar = document.createElement("button");
-    pagar.type = "button";
-    pagar.className = "secundario btn-mov";
-    pagar.textContent = "Marcar como pagada";
-    pagar.addEventListener("click", () => marcarPagada(c));
-    li.appendChild(pagar);
+    // Al pagar hay que decir de dónde salió el dinero
+    const botones = document.createElement("div");
+    botones.className = "fila";
+    for (const [medio, texto] of [["cuenta", "Pagada de cuenta"], ["efectivo", "Pagada de efectivo"]]) {
+      const pagar = document.createElement("button");
+      pagar.type = "button";
+      pagar.className = "secundario btn-mov";
+      pagar.textContent = texto;
+      pagar.addEventListener("click", () => marcarPagada(c, medio));
+      botones.appendChild(pagar);
+    }
+    li.appendChild(botones);
 
     lista.appendChild(li);
   }
 }
 
-async function marcarPagada(c) {
-  if (!window.confirm("¿Marcar como pagada la compra de " + dinero.format(c.costo) + "? Se restará del dinero en cuenta.")) return;
+async function marcarPagada(c, medio) {
+  const caja = medio === "cuenta" ? "cuenta" : "efectivo";
+  if (!window.confirm("¿Marcar como pagada la compra de " + dinero.format(c.costo) + "? Se restará del dinero en " + caja + ".")) return;
 
-  // Esta función de Supabase marca la compra como pagada y resta su costo del dinero en cuenta.
-  const { error } = await db.rpc("marcar_compra_pagada", { p_compra_id: c.id });
+  // Esta función de Supabase marca la compra como pagada y resta su costo del dinero en cuenta o en efectivo.
+  const { error } = await db.rpc("marcar_compra_pagada", { p_compra_id: c.id, p_medio: medio });
 
   if (error) {
     aviso("msg-pendientes", "No se pudo marcar como pagada. Intenta otra vez.", "error");
@@ -89,7 +96,11 @@ async function marcarPagada(c) {
   const dineroAhora = await leerDinero();
   aviso(
     "msg-pendientes",
-    "Compra marcada como pagada ✓" + (dineroAhora === null ? "" : " Dinero en cuenta: " + dinero.format(dineroAhora.cuenta) + "."),
+    "Compra marcada como pagada ✓" + (dineroAhora === null
+      ? ""
+      : medio === "cuenta"
+        ? " Dinero en cuenta: " + dinero.format(dineroAhora.cuenta) + "."
+        : " Dinero en efectivo: " + dinero.format(dineroAhora.efectivo) + "."),
     "ok"
   );
   window.scrollTo(0, 0);

@@ -177,7 +177,8 @@ function pintarHistorial(ventas, abonos, ultimaId) {
     nombre.textContent = a.clientes ? a.clientes.nombre : "Cliente";
     const detalle = document.createElement("div");
     detalle.className = "detalle";
-    detalle.textContent = horaDe(a.created_at);
+    detalle.textContent = horaDe(a.created_at) +
+      (esDueno ? (a.medio === "efectivo" ? " · Efectivo" : a.medio === "cuenta" ? " · Cuenta" : " · Sin medio guardado") : "");
     izquierda.append(nombre, detalle);
 
     const monto = document.createElement("div");
@@ -187,8 +188,22 @@ function pintarHistorial(ventas, abonos, ultimaId) {
     fila.append(izquierda, monto);
     li.appendChild(fila);
 
-    // Solo el dueño puede eliminar abonos
+    // Solo el dueño puede cambiar el medio y eliminar abonos
     if (esDueno) {
+      const filaMedio = document.createElement("div");
+      filaMedio.className = "fila";
+      for (const [valor, texto] of [["efectivo", "Efectivo"], ["cuenta", "Cuenta"]]) {
+        const b = document.createElement("button");
+        b.type = "button";
+        b.className = "btn-mov";
+        b.classList.toggle("secundario", a.medio !== valor);
+        b.setAttribute("aria-pressed", String(a.medio === valor));
+        b.textContent = texto;
+        b.addEventListener("click", () => cambiarMedioAbono(a, valor));
+        filaMedio.appendChild(b);
+      }
+      li.appendChild(filaMedio);
+
       const eliminarAbonoBtn = document.createElement("button");
       eliminarAbonoBtn.type = "button";
       eliminarAbonoBtn.className = "peligro btn-mov";
@@ -199,6 +214,27 @@ function pintarHistorial(ventas, abonos, ultimaId) {
 
     listaAbonos.appendChild(li);
   }
+}
+
+// ---------- Cambiar si un abono fue en efectivo o a cuenta ----------
+async function cambiarMedioAbono(a, nuevo) {
+  if (a.medio === nuevo) return;
+  const caja = nuevo === "cuenta" ? "cuenta" : "efectivo";
+  const pregunta = a.medio
+    ? "¿Cambiar este abono de " + dinero.format(a.monto) + " a " + caja + "? Se pasará ese dinero de una caja a la otra."
+    : "¿Anotar este abono de " + dinero.format(a.monto) + " como " + caja + "? Solo se anota: no se mueve dinero.";
+  if (!window.confirm(pregunta)) return;
+
+  const { error } = await db.rpc("cambiar_medio_abono", { p_abono_id: a.id, p_medio: nuevo });
+  if (error) {
+    aviso("msg-historial", "No se pudo cambiar el abono. Intenta otra vez.", "error");
+    window.scrollTo(0, 0);
+    return;
+  }
+
+  await cargarHistorial();
+  aviso("msg-historial", "Abono actualizado ✓", "ok");
+  window.scrollTo(0, 0);
 }
 
 // ---------- Eliminar una venta o un abono equivocado ----------

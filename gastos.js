@@ -75,7 +75,18 @@ function pintarGastos(compras) {
           sinPagar.className = "sin-pagar";
           sinPagar.textContent = "Sin pagar";
           costo.appendChild(sinPagar);
+        } else if (c.medio_pago) {
+          const medio = document.createElement("div");
+          medio.className = "detalle";
+          medio.textContent = c.medio_pago === "cuenta" ? "De cuenta" : "De efectivo";
+          costo.appendChild(medio);
         }
+        const eliminar = document.createElement("button");
+        eliminar.type = "button";
+        eliminar.className = "peligro btn-eliminar-gasto";
+        eliminar.textContent = "Eliminar";
+        eliminar.addEventListener("click", () => eliminarCompra(c));
+        costo.appendChild(eliminar);
         fila.appendChild(costo);
       }
       cuerpo.appendChild(fila);
@@ -85,24 +96,56 @@ function pintarGastos(compras) {
   contenedor.appendChild(tabla);
 }
 
-async function abrirGastos() {
-  $("gastos-total").textContent = "";
-  $("gastos-tabla").replaceChildren();
-  aviso("msg-gastos", "Cargando…");
-  irA("gastos");
-
+async function cargarGastos() {
   const { data, error } = await db
     .from("compras")
-    .select("id, created_at, costo, pagada, compra_items(nombre, cantidad)")
+    .select("id, created_at, costo, pagada, medio_pago, compra_items(nombre, cantidad)")
     .order("created_at", { ascending: false })
     .limit(LIMITE_GASTOS);
 
   if (error) {
     aviso("msg-gastos", "No se pudieron cargar los gastos. Revisa tu internet e intenta otra vez.", "error");
-    return;
+    return false;
   }
   aviso("msg-gastos", "");
   pintarGastos(data);
+  return true;
+}
+
+async function abrirGastos() {
+  $("gastos-total").textContent = "";
+  $("gastos-tabla").replaceChildren();
+  aviso("msg-gastos", "Cargando…");
+  irA("gastos");
+  await cargarGastos();
+}
+
+// Elimina una compra: devuelve el inventario y, si ya estaba pagada con un medio guardado, el dinero.
+// El dinero invertido se calcula solo, así que baja si la compra estaba pagada.
+async function eliminarCompra(c) {
+  const productos = c.compra_items && c.compra_items.length > 0
+    ? c.compra_items.map((it) => it.cantidad + " × " + it.nombre).join(", ")
+    : "sin productos";
+  let pregunta = "¿Eliminar la compra de " + dinero.format(redondear(c.costo)) + " (" + productos + ")? " +
+    "Se restarán esas piezas del inventario.";
+  if (c.pagada && c.medio_pago) {
+    pregunta += " Se devolverán " + dinero.format(redondear(c.costo)) + " al dinero en " +
+      (c.medio_pago === "cuenta" ? "cuenta" : "efectivo") + ".";
+  }
+  if (c.pagada) pregunta += " También baja el dinero invertido.";
+  pregunta += " No se puede deshacer.";
+  if (!window.confirm(pregunta)) return;
+
+  const { error } = await db.rpc("eliminar_compra", { p_compra_id: c.id });
+  if (error) {
+    aviso("msg-gastos", "No se pudo eliminar la compra. Intenta otra vez.", "error");
+    window.scrollTo(0, 0);
+    return;
+  }
+
+  await Promise.all([cargarGastos(), cargarProductos(), cargarPendientesPago()]);
+  aviso("msg-gastos", "Compra eliminada ✓ El inventario y el dinero ya se ajustaron.", "ok");
+  window.scrollTo(0, 0);
 }
 
 $("ir-gastos").addEventListener("click", abrirGastos);
