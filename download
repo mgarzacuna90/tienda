@@ -1,0 +1,15 @@
+# Sistema
+.DS_Store
+Thumbs.db
+# Secretos y datos: nunca al repositorio
+.env
+.env.*
+*.pem
+*.sqlite
+*.db
+*respaldo*.json
+*.csv
+# Paquetes y temporales
+node_modules/
+*.zip
+*.tmp
