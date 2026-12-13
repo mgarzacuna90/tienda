@@ -2,8 +2,8 @@
 
 // ---------- 1. Conexión con tu base de datos ----------
 // Estos dos datos son públicos; la seguridad la dan los permisos que ya configuraste.
-const SUPABASE_URL = "https://vyrpnkbvurbueugpuwak.supabase.co";
-const SUPABASE_KEY = "sb_publishable_zMYMbcXO528BkfF1DEKwKw_S5DmUrRf";
+const SUPABASE_URL = "https://jkbkqsklajbfrfwilvfa.supabase.co";
+const SUPABASE_KEY = "sb_publishable_MLH5q7eG7weaUUSCCdYi6Q_SbwcDpzt";
 const db = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
 
 // ---------- 2. Elementos, datos y ayudas ----------
