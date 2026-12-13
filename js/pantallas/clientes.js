@@ -24,14 +24,17 @@ function enlaceWhatsApp(telefono, texto) {
 async function cargarClientes() {
   const { data, error } = await db
     .from("saldo_clientes")
-    .select("id, nombre, telefono, saldo")
+    .select("id, nombre, telefono, saldo, activo")
     .order("nombre", { ascending: true });
 
   if (error) {
     aviso("msg-clientes", "No se pudo cargar la lista de clientes. Revisa tu internet e intenta otra vez.", "error");
     return;
   }
-  clientes = data.map((c) => ({ ...c, saldo: redondear(c.saldo) }));
+  // Los quitados no se muestran, salvo que vuelvan a deber algo
+  clientes = data
+    .map((c) => ({ ...c, saldo: redondear(c.saldo) }))
+    .filter((c) => c.activo || c.saldo > 0);
   pintarClientes();
   llenarSelectClientes();
   llenarSelectEditar();
@@ -261,7 +264,8 @@ $("form-cliente").addEventListener("submit", async (e) => {
 
   boton.disabled = false;
   if (error) {
-    aviso("msg-nuevo-cliente", "No se pudo guardar el cliente. Intenta otra vez.", "error");
+    // P0001 = aviso de la base (cliente repetido o teléfono de otra persona)
+    aviso("msg-nuevo-cliente", error.code === "P0001" ? error.message : "No se pudo guardar el cliente. Intenta otra vez.", "error");
     return;
   }
 
@@ -345,7 +349,7 @@ $("form-editar-cliente").addEventListener("submit", async (e) => {
   boton.disabled = false;
 
   if (error) {
-    aviso("msg-editar-cliente", "No se pudieron guardar los cambios. Intenta otra vez.", "error");
+    aviso("msg-editar-cliente", error.code === "P0001" ? error.message : "No se pudieron guardar los cambios. Intenta otra vez.", "error");
     return;
   }
 
@@ -361,12 +365,12 @@ $("eliminar-cliente").addEventListener("click", async () => {
   if (c.saldo > 0) {
     aviso(
       "msg-editar-cliente",
-      c.nombre + " debe " + dinero.format(c.saldo) + ". Registra sus abonos antes de eliminarlo.",
+      c.nombre + " debe " + dinero.format(c.saldo) + ". Registra sus abonos antes de quitarlo.",
       "error"
     );
     return;
   }
-  if (!window.confirm("¿Eliminar a " + c.nombre + "? Sus ventas anteriores se conservan en el historial.")) return;
+  if (!window.confirm("¿Quitar a " + c.nombre + "? Sus ventas y abonos se conservan.")) return;
 
   const boton = $("eliminar-cliente");
   boton.disabled = true;
@@ -374,11 +378,11 @@ $("eliminar-cliente").addEventListener("click", async () => {
   boton.disabled = false;
 
   if (error) {
-    aviso("msg-editar-cliente", "No se pudo eliminar al cliente. Intenta otra vez.", "error");
+    aviso("msg-editar-cliente", "No se pudo quitar al cliente. Intenta otra vez.", "error");
     return;
   }
 
   irA("clientes");
   await cargarClientes();
-  aviso("msg-clientes", c.nombre + " eliminado.", "ok");
+  aviso("msg-clientes", c.nombre + " quitado.", "ok");
 });
