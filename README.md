@@ -1,5 +1,7 @@
 # Tienda
 
+> **Leer primero `docs/Tienda_05_Cambios_diciembre_2026.md`:** manda sobre los documentos 00 a 04 donde difieran.
+
 App web (HTML + CSS + JavaScript, sin framework ni build) para administrar una tienda pequeña: inventario con caducidad por lotes, ventas con carrito, clientes con crédito y abonos, historial y resúmenes, lista de compras y catálogo público. La usan dos personas: el dueño y un vendedor. Se usa desde el celular.
 
 - Frontend: sitio estático en GitHub Pages. Entradas: `index.html` (la app) y `catalogo.html` (catálogo público, página independiente).

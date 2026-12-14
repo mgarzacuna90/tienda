@@ -1,5 +1,7 @@
 # Tienda — instrucciones para Claude
 
+> **Leer primero `docs/Tienda_05_Cambios_diciembre_2026.md`:** manda sobre los documentos 00 a 04 donde difieran.
+
 App web de una tienda pequeña (HTML/CSS/JS sin build + Supabase), usada por el dueño y un vendedor (persona mayor: todo debe ser muy cómodo). Lee `README.md` y, antes de proponer cambios, los documentos de `docs/` (el 00 tiene las reglas completas; aquí va lo esencial).
 
 ## Antes de tocar nada
