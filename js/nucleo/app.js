@@ -114,8 +114,23 @@ async function cargarRol() {
   $("titulo-clientes").textContent = nombrePestana;
 }
 
+// Cuenta sin permiso de tienda: regresa al selector sin cerrar la sesión (la usan las otras apps).
+// Sin internet se sigue: la base protege los datos.
+let avisadoSinAcceso = false;
+async function tieneAcceso() {
+  const { data, error } = await db.from("acceso_apps").select("rol").eq("app", "tienda");
+  if (error || data.length) return true;
+  if (!avisadoSinAcceso) {
+    avisadoSinAcceso = true;
+    window.alert("Tu cuenta no tiene acceso a la tienda.");
+    window.location.replace("../");
+  }
+  return false;
+}
+
 // ---------- 4. Mostrar una pantalla u otra ----------
 async function mostrar(sesionActiva) {
+  if (sesionActiva && !(await tieneAcceso())) return;
   vistaLogin.hidden = sesionActiva;
   $("pie").hidden = !sesionActiva;
 
