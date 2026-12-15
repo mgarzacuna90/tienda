@@ -9,7 +9,7 @@
 }
 .resumen-fila strong { white-space: nowrap; }
 .resumen-fila.destacado {
-  border-top: 2px solid var(--borde);
+  border-top: 1px solid var(--borde);
   margin-top: 0.5rem;
   padding-top: 0.75rem;
   font-size: 1.2rem;

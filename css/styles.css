@@ -1,14 +1,19 @@
 :root {
-  --fondo: #F2F5F4;
-  --superficie: #FFFFFF;
-  --texto: #12222B;
-  --apagado: #46565F;
-  --acento: #0B5C6B;
-  --acento-oscuro: #08444F;
-  --borde: #B9C6CC;
-  --error: #A61B1B;
-  --ok: #17663F;
+  --fondo: #f6f7f9;
+  --superficie: #fff;
+  --texto: #1b1f24;
+  --apagado: #6a7380;
+  --acento: #0f766e;
+  --acento-oscuro: #0b5f58;
+  --borde: #e2e6ea;
+  --error: #b42318;
+  --ok: #1f8a4c;
+  --suave: #e8f3f2;
 }
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) { --fondo: #111418; --superficie: #1a1f26; --texto: #e8ebef; --apagado: #98a2b0; --acento: #2dd4bf; --acento-oscuro: #5eead4; --borde: #2a313b; --error: #f97066; --ok: #4ccf80; --suave: #1f2a30; }
+}
+:root[data-theme="dark"] { --fondo: #111418; --superficie: #1a1f26; --texto: #e8ebef; --apagado: #98a2b0; --acento: #2dd4bf; --acento-oscuro: #5eead4; --borde: #2a313b; --error: #f97066; --ok: #4ccf80; --suave: #1f2a30; }
 
 * { box-sizing: border-box; }
 
@@ -43,7 +48,7 @@ h2 { font-size: 1.2rem; margin: 0 0 0.75rem; }
 
 .panel {
   background: var(--superficie);
-  border: 2px solid var(--borde);
+  border: 1px solid var(--borde);
   border-radius: 12px;
   padding: 1rem;
   margin-bottom: 1.25rem;
@@ -60,8 +65,8 @@ input, select {
   min-height: 3rem;
   font: inherit;
   color: var(--texto);
-  background: #fff;
-  border: 2px solid var(--borde);
+  background: var(--fondo);
+  border: 1px solid var(--borde);
   border-radius: 8px;
   padding: 0.5rem 0.75rem;
   margin-bottom: 0.9rem;
@@ -72,21 +77,21 @@ input, select {
 
 button {
   font: inherit;
-  font-weight: 700;
+  font-weight: 600;
   min-height: 3.25rem;
   padding: 0.5rem 1.25rem;
   border-radius: 8px;
-  border: 2px solid var(--acento);
+  border: 1px solid var(--acento);
   background: var(--acento);
   color: #fff;
   cursor: pointer;
 }
-button:hover { background: var(--acento-oscuro); }
+button:hover { background: var(--acento-oscuro); border-color: var(--acento-oscuro); }
 button.grande { width: 100%; }
-button.secundario { background: #fff; color: var(--acento); }
-button.secundario:hover { background: #E6EFF1; }
-button.peligro { background: #fff; color: var(--error); border-color: var(--error); }
-button.peligro:hover { background: #FBEAEA; }
+button.secundario { background: transparent; color: var(--acento); border-color: var(--acento); }
+button.secundario:hover { background: var(--suave); }
+button.peligro { background: transparent; color: var(--error); border-color: var(--error); }
+button.peligro:hover { background: var(--suave); }
 button:disabled { opacity: 0.6; cursor: not-allowed; }
 
 :focus-visible {
@@ -108,7 +113,7 @@ button:disabled { opacity: 0.6; cursor: not-allowed; }
   justify-content: space-between;
   gap: 1rem;
   padding: 0.9rem 0;
-  border-top: 2px solid var(--borde);
+  border-top: 1px solid var(--borde);
 }
 .producto:first-child { border-top: 0; }
 .nombre { font-weight: 700; font-size: 1.1rem; overflow-wrap: anywhere; }
@@ -120,7 +125,7 @@ button:disabled { opacity: 0.6; cursor: not-allowed; }
 .agotado { color: var(--error); font-weight: 700; }
 
 /* Filas de productos y clientes (con formulario que se abre debajo) */
-.item { padding: 0.9rem 0; border-top: 2px solid var(--borde); }
+.item { padding: 0.9rem 0; border-top: 1px solid var(--borde); }
 .item:first-child { border-top: 0; }
 .fila-item {
   display: flex;
@@ -155,8 +160,8 @@ button:disabled { opacity: 0.6; cursor: not-allowed; }
   left: 0;
   right: 0;
   bottom: 0;
-  background: #fff;
-  border-top: 2px solid var(--borde);
+  background: var(--superficie);
+  border-top: 1px solid var(--borde);
   padding-bottom: env(safe-area-inset-bottom, 0px);
 }
 .pie-interior {
@@ -170,8 +175,8 @@ button:disabled { opacity: 0.6; cursor: not-allowed; }
 #barra-cobro { background: var(--acento); color: #fff; }
 #barra-cobro .pie-interior { justify-content: space-between; }
 #cobro-total { font-weight: 700; font-size: 1.5rem; line-height: 1.2; }
-#barra-cobro button { background: #fff; color: var(--acento); border-color: #fff; min-width: 8rem; }
-#barra-cobro button:hover { background: #E6EFF1; }
+#barra-cobro button { background: #fff; color: #0f766e; border-color: #fff; min-width: 8rem; }
+#barra-cobro button:hover { background: #e8f3f2; }
 nav.pie-interior { gap: 0.5rem; }
 nav button { flex: 1; padding: 0.5rem 0.25rem; font-size: 0.9rem; }
 nav button.activo { background: var(--acento); color: #fff; }

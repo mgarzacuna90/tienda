@@ -41,7 +41,7 @@
   min-height: 0;
   width: 100%;
   aspect-ratio: auto;
-  background: #F0F5F6;
+  background: var(--suave);
   border-radius: 6px;
   font-size: 1.6rem;
 }
@@ -171,7 +171,7 @@ body:not(.rol-vendedor) .admin .barra-acciones.tres button {
   padding: 0;
   font-size: 1rem;
   line-height: 1;
-  background: #fff;
+  background: var(--superficie);
   color: var(--acento);
   border: 1px solid var(--borde);
   border-radius: 6px;
