@@ -1,6 +1,6 @@
 /* Fotos de productos */
 .foto, .foto-chica {
-  background: #E6EFF1;
+  background: var(--suave);
   color: var(--acento);
   display: flex;
   align-items: center;
@@ -32,13 +32,13 @@
   min-width: 0;
   padding: 0.35rem;
   text-align: left;
-  background: #fff;
+  background: var(--superficie);
   color: var(--texto);
-  border: 2px solid var(--borde);
+  border: 1px solid var(--borde);
   border-radius: 10px;
 }
-.tarjeta:hover { background: #F5F9F9; }
-.tarjeta.elegida { border-color: var(--acento); background: #EAF4F6; }
+.tarjeta:hover { background: var(--suave); }
+.tarjeta.elegida { border-color: var(--acento); background: var(--suave); }
 .t-nombre {
   font-size: 0.8rem;
   line-height: 1.15;
@@ -63,7 +63,7 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  box-shadow: 0 0 0 2px #fff;
+  box-shadow: 0 0 0 2px var(--superficie);
 }
 
 /* Carrito */
@@ -78,7 +78,7 @@
   display: flex;
   justify-content: space-between;
   align-items: center;
-  border-top: 2px solid var(--borde);
+  border-top: 1px solid var(--borde);
   margin-top: 0.75rem;
   padding-top: 0.75rem;
   font-size: 1.5rem;
